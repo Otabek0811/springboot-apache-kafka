@@ -1,0 +1,14 @@
+package com.kafka.consumer.config;
+
+import org.apache.kafka.clients.admin.NewTopic;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class KafkaConfig {
+
+    @Bean
+    public NewTopic wikimediaStream() {
+        return new NewTopic("wikimedia-stream", 3, (short) 3);
+    }
+}
